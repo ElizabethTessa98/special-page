@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Thangamana Paiyyan ❤️ | Ashik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Romantic Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vibes': ['"Great Vibes"', 'cursive'],
+                        'dancing': ['"Dancing Script"', 'cursive'],
+                        'lora': ['"Lora"', 'serif'],
+                        'quicksand': ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#fecdd8',
+                            300: '#fda4b8',
+                            400: '#fb7192',
+                            500: '#f43f6b',
+                        },
+                        cream: {
+                            50: '#fffdf9',
+                            100: '#fdf8ee',
+                            200: '#f8eedc',
+                        },
+                        rosegold: {
+                            light: '#e8c4b8',
+                            DEFAULT: '#c98a7c',
+                            dark: '#9e6255',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations, 3D envelope mechanics, and paper textures */
+        body {
+            background: radial-gradient(circle at top left, #ffeef2 0%, #fce1e8 45%, #f7d1dc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            color: #4a3538;
+        }
+
+        /* Subtle warm stationery paper texture */
+        .paper-texture {
+            background-color: #fffdf9;
+            background-image: 
+                radial-gradient(#e8c4b8 0.45px, transparent 0.45px),
+                radial-gradient(#e8c4b8 0.45px, #fffdf9 0.45px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Floating background particles */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.7) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.15) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulseGentle {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px -5px rgba(201, 138, 124, 0.45);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 15px 32px -4px rgba(244, 63, 107, 0.5);
+            }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUp linear forwards;
+        }
+
+        .twinkle {
+            animation: sparkleTwinkle 2.6s ease-in-out infinite;
+        }
+
+        /* 3D Envelope Construction */
+        .envelope-wrapper {
+            perspective: 1200px;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 340px;
+            height: 230px;
+            background: linear-gradient(145deg, #fff5f7 0%, #f9dce3 100%);
+            border-radius: 16px;
+            box-shadow: 
+                0 25px 50px -12px rgba(158, 98, 85, 0.35),
+                0 0 0 1px rgba(201, 138, 124, 0.35),
+                inset 0 2px 12px rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-body {
+                width: 430px;
+                height: 280px;
+            }
+        }
+
+        .envelope-body:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 
+                0 32px 60px -12px rgba(158, 98, 85, 0.45),
+                0 0 0 2px rgba(201, 138, 124, 0.5);
+        }
+
+        /* Inner letter peek inside envelope */
+        .envelope-inner-card {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            background: #fffdf9;
+            border-radius: 12px;
+            border: 1px dashed #e8c4b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+        .envelope-open .envelope-inner-card {
+            transform: translateY(-95px);
+        }
+
+        /* Envelope Pocket Flaps (Left, Right, Bottom) */
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fce7ec 0%, #f5cbd6 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-radius: 16px;
+            z-index: 3;
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #fce7ec 0%, #f5cbd6 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-radius: 16px;
+            z-index: 3;
+        }
+
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #f3c1ce 0%, #fbdbe3 100%);
+            clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+            border-radius: 16px;
+            z-index: 4;
+            box-shadow: 0 -4px 12px rgba(158, 98, 85, 0.12);
+        }
+
+        /* Top Flap with 3D Flip */
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #fff0f4 0%, #f7cbd7 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 5;
+            filter: drop-shadow(0 6px 10px rgba(158, 98, 85, 0.18));
+        }
+
+        .envelope-open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #e65c7b 0%, #b8294b 65%, #8a1934 100%);
+            box-shadow: 
+                0 8px 20px rgba(138, 25, 52, 0.45),
+                inset 0 2px 4px rgba(255, 210, 220, 0.6),
+                inset 0 -3px 6px rgba(90, 10, 30, 0.7);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            border: 3px solid rgba(255, 228, 234, 0.35);
+        }
+
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(255, 228, 234, 0.55);
+        }
+
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4) rotate(25deg);
+            pointer-events: none;
+        }
+
+        .prompt-badge {
+            animation: pulseGentle 2.4s infinite ease-in-out;
+        }
+
+        /* Opened Card Reveal Animation */
+        .card-reveal-enter {
+            animation: cardUnfold 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardUnfold {
+            0% {
+                opacity: 0;
+                transform: translateY(45px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Decorative Washi Tape */
+        .washi-tape {
+            background: linear-gradient(135deg, rgba(253, 164, 184, 0.72), rgba(232, 196, 184, 0.78));
+            box-shadow: 0 2px 6px rgba(158, 98, 85, 0.12);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Interactive Flip Cards for "Reasons I Love You" */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 138px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            text-align: center;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* ============================================================== */
+        /* LARGE DETAILED MOVING CARTOON REUNION ANIMATION KEYFRAMES      */
+        /* ============================================================== */
+        @keyframes boyWalkCycle {
+            0% {
+                transform: translateX(-115px) translateY(0px);
+            }
+            10% {
+                transform: translateX(-92px) translateY(-5px);
+            }
+            20% {
+                transform: translateX(-68px) translateY(0px);
+            }
+            30% {
+                transform: translateX(-44px) translateY(-5px);
+            }
+            40% {
+                transform: translateX(-20px) translateY(0px);
+            }
+            48% {
+                transform: translateX(-4px) translateY(-3px);
+            }
+            55%, 88% {
+                transform: translateX(0px) translateY(0px);
+                opacity: 1;
+            }
+            94%, 100% {
+                transform: translateX(0px) translateY(0px);
+                opacity: 0.96;
+            }
+        }
+
+        @keyframes legSwingA {
+            0%, 100% { transform: rotate(0deg); }
+            12% { transform: rotate(24deg); }
+            24% { transform: rotate(-22deg); }
+            36% { transform: rotate(20deg); }
+            48%, 100% { transform: rotate(0deg); }
+        }
+
+        @keyframes legSwingB {
+            0%, 100% { transform: rotate(0deg); }
+            12% { transform: rotate(-22deg); }
+            24% { transform: rotate(24deg); }
+            36% { transform: rotate(-20deg); }
+            48%, 100% { transform: rotate(0deg); }
+        }
+
+        @keyframes armWavePhone {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(-14deg); }
+            30% { transform: rotate(10deg); }
+            55% { transform: rotate(-18deg); }
+            75% { transform: rotate(-12deg); }
+        }
+
+        @keyframes girlWalkIn {
+            0% {
+                transform: translateX(95px) translateY(0px);
+            }
+            12% {
+                transform: translateX(74px) translateY(-4px);
+            }
+            24% {
+                transform: translateX(52px) translateY(0px);
+            }
+            36% {
+                transform: translateX(28px) translateY(-4px);
+            }
+            48% {
+                transform: translateX(8px) translateY(0px);
+            }
+            55%, 100% {
+                transform: translateX(0px) translateY(0px);
+            }
+        }
+
+        @keyframes bouquetExtend {
+            0%, 42% {
+                transform: rotate(0deg) translate(0px, 0px);
+            }
+            58%, 85% {
+                transform: rotate(-12deg) translate(-8px, -5px);
+            }
+            100% {
+                transform: rotate(-8deg) translate(-5px, -3px);
+            }
+        }
+
+        @keyframes signBounce {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        @keyframes saudiaPlaneFly {
+            0% {
+                transform: translateX(-140px) translateY(8px);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.95;
+            }
+            88% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateX(540px) translateY(-10px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: skewY(0deg) scaleX(1); }
+            50% { transform: skewY(-3deg) scaleX(0.96); }
+        }
+
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        @keyframes heartBurstFloat {
+            0% {
+                transform: translateY(18px) scale(0.35);
+                opacity: 0;
+            }
+            35% {
+                opacity: 1;
+                transform: translateY(-8px) scale(1.12);
+            }
+            75% {
+                opacity: 0.9;
+                transform: translateY(-34px) scale(1);
+            }
+            100% {
+                transform: translateY(-58px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes hugGlowPulse {
+            0%, 48% {
+                opacity: 0;
+                transform: scale(0.75);
+            }
+            60%, 86% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+            100% {
+                opacity: 0.4;
+                transform: scale(0.95);
+            }
+        }
+
+        .anim-boy-walk {
+            animation: boyWalkCycle 7.5s cubic-bezier(0.25, 0.85, 0.3, 1) infinite;
+        }
+
+        .anim-leg-l {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: legSwingA 7.5s ease-in-out infinite;
+        }
+
+        .anim-leg-r {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: legSwingB 7.5s ease-in-out infinite;
+        }
+
+        .anim-boy-phone-arm {
+            transform-box: fill-box;
+            transform-origin: top left;
+            animation: armWavePhone 7.5s ease-in-out infinite;
+        }
+
+        .anim-girl-walk {
+            animation: girlWalkIn 7.5s cubic-bezier(0.25, 0.85, 0.3, 1) infinite;
+        }
+
+        .anim-bouquet-offer {
+            transform-box: fill-box;
+            transform-origin: right center;
+            animation: bouquetExtend 7.5s ease-in-out infinite;
+        }
+
+        .anim-welcome-sign {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: signBounce 3.2s ease-in-out infinite;
+        }
+
+        .anim-saudia-plane {
+            animation: saudiaPlaneFly 9s linear infinite;
+        }
+
+        .anim-saudi-flag {
+            transform-box: fill-box;
+            transform-origin: left center;
+            animation: flagWave 2.8s ease-in-out infinite;
+        }
+
+        .anim-cochin-palm {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: palmSway 4.2s ease-in-out infinite;
+        }
+
+        .anim-hug-aura {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: hugGlowPulse 7.5s ease-in-out infinite;
+        }
+
+        .anim-burst-h1 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heartBurstFloat 3s ease-out infinite;
+        }
+
+        .anim-burst-h2 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heartBurstFloat 3s ease-out 0.75s infinite;
+        }
+
+        .anim-burst-h3 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heartBurstFloat 3s ease-out 1.5s infinite;
+        }
+
+        .anim-burst-h4 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heartBurstFloat 3s ease-out 2.25s infinite;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffeef2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e8c4b8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8 selection:bg-blush-200 selection:text-rose-900">
+
+    <!-- Ambient Floating Particles Container -->
+    <div id="particle-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================== -->
+    <!-- STAGE 1: SEALED 3D INTERACTIVE ENVELOPE    -->
+    <!-- ========================================== -->
+    <main id="envelope-stage" class="relative z-10 flex flex-col items-center justify-center w-full max-w-lg mx-auto my-auto py-8 transition-all duration-700">
+        
+        <!-- Decorative Top Flourish -->
+        <div class="text-center mb-6 space-y-1">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/75 border border-rosegold-light/60 text-xs font-semibold tracking-widest uppercase text-rosegold-dark shadow-sm backdrop-blur-sm">
+                ✨ A Special Keepsake For You ✨
+            </span>
+            <h1 class="font-vibes text-4xl sm:text-5xl text-rose-800 drop-shadow-sm pt-2">
+                My Dearest Ashik
+            </h1>
+        </div>
+
+        <!-- 3D Envelope Wrapper -->
+        <div id="envelope-wrapper" class="envelope-wrapper relative my-4 select-none">
+            <!-- Soft glowing aura behind envelope -->
+            <div class="absolute -inset-4 bg-gradient-to-r from-blush-300/40 via-rosegold-light/40 to-blush-300/40 rounded-3xl blur-xl -z-10"></div>
+
+            <div id="envelope-box" role="button" tabindex="0" aria-label="Open love letter for Ashik" class="envelope-body group">
+                <!-- Inner Card Peek -->
+                <div class="envelope-inner-card px-4 text-center">
+                    <p class="font-vibes text-3xl text-rose-700">To My World...</p>
+                    <p class="font-lora italic text-xs text-rosegold-dark mt-1">With all my love, forever & always ❤️</p>
+                </div>
+
+                <!-- Left, Right, Bottom Flaps -->
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom">
+                    <!-- Subtle gold corner piping -->
+                    <div class="absolute bottom-3 left-0 right-0 text-center">
+                        <span class="font-dancing text-sm sm:text-base text-rosegold-dark/80 tracking-wide">
+                            Thangamana Paiyyan ❤️
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Top Opening Flap -->
+                <div class="flap-top"></div>
+
+                <!-- Embossed Wax Seal ('A' + Heart) -->
+                <div class="wax-seal group-hover:scale-105" title="Tap to break the seal">
+                    <div class="flex flex-col items-center justify-center text-blush-50 leading-none">
+                        <span class="font-vibes text-3xl sm:text-4xl font-bold drop-shadow">A</span>
+                        <svg class="w-3.5 h-3.5 text-blush-200 -mt-1 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Subtle Corner Floral Accents -->
+                <span class="absolute top-3 left-3 text-blush-400/70 text-sm z-4 pointer-events-none">🌸</span>
+                <span class="absolute top-3 right-3 text-blush-400/70 text-sm z-4 pointer-events-none">🌸</span>
+            </div>
+        </div>
+
+        <!-- Pulsing Call-to-Action Prompt -->
+        <button id="open-trigger-btn" class="prompt-badge mt-8 px-6 py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-blush-500 to-rosegold text-white font-semibold text-sm sm:text-base tracking-wide shadow-lg hover:brightness-105 active:scale-95 transition flex items-center gap-2.5 cursor-pointer border border-white/40">
+            <span>For My Thangamana Paiyyan — Tap to Open ❤️</span>
+        </button>
+
+        <p class="mt-3 text-xs text-rosegold-dark/80 font-medium">
+            (Tap the wax seal or button to unfold your letter)
+        </p>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- STAGE 2: UNFOLDED KEEPSAKE LOVE CARD       -->
+    <!-- ========================================== -->
+    <section id="opened-card-stage" class="hidden relative z-10 w-full max-w-5xl mx-auto my-4 sm:my-6">
+        
+        <!-- Top Interactive Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
+            <button id="close-card-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white text-rosegold-dark font-semibold text-xs sm:text-sm shadow-sm border border-rosegold-light/60 transition active:scale-95 cursor-pointer backdrop-blur-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Seal Envelope Again</span>
+            </button>
+
+            <button id="send-love-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-rose-500 to-blush-500 hover:from-rose-600 hover:to-blush-600 text-white font-semibold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer border border-white/30">
+                <span>Send Love ✨</span>
+            </button>
+        </div>
+
+        <!-- Main Multi-Panel Romantic Keepsake Card -->
+        <div class="paper-texture rounded-3xl shadow-2xl border-2 border-rosegold-light/70 overflow-hidden relative">
+            
+            <!-- Decorative Rose-Gold Inner Frame Border -->
+            <div class="m-2.5 sm:m-4 rounded-2xl border border-rosegold-light/60 p-4 sm:p-7 md:p-9 relative">
+                
+                <!-- Corner Ornaments -->
+                <div class="absolute top-3 left-3 text-rosegold/60 text-lg select-none">❦</div>
+                <div class="absolute top-3 right-3 text-rosegold/60 text-lg select-none transform scale-x-[-1]">❦</div>
+                <div class="absolute bottom-3 left-3 text-rosegold/60 text-lg select-none transform scale-y-[-1]">❦</div>
+                <div class="absolute bottom-3 right-3 text-rosegold/60 text-lg select-none transform scale-[-1]">❦</div>
+
+                <!-- ============================================================== -->
+                <!-- FULL-WIDTH LARGE DETAILED MOVING CARTOON ANIMATION BANNER      -->
+                <!-- ============================================================== -->
+                <div class="relative w-full pt-3 mb-8">
+                    <!-- Top Washi Tape Accent -->
+                    <div class="washi-tape w-32 h-6 rounded-sm absolute -top-0.5 left-1/2 -translate-x-1/2 -rotate-1 z-20 flex items-center justify-center">
+                        <span class="text-[10px] tracking-widest uppercase font-bold text-rose-900/80">Saudi Arabia ✈️ Cochin</span>
+                    </div>
+
+                    <!-- Polaroid-Style Keepsake Frame for Large Animated Cartoon -->
+                    <div class="bg-white p-3 sm:p-4 pb-4 rounded-2xl shadow-xl border-2 border-rosegold-light relative">
+                        
+                        <!-- Large Panoramic Moving Cartoon SVG Scene -->
+                        <div class="rounded-xl overflow-hidden border-2 border-rosegold/60 bg-sky-50 shadow-inner">
+                            <svg viewBox="0 0 820 340" class="w-full h-auto block" role="img" aria-label="Large detailed moving cartoon animation of a muscular boy arriving from Saudi Arabia wearing a t-shirt, pants, headset and holding an iPhone, welcomed at Cochin by a cute slightly chubby girl in an A-line dress with straight chest-length hair, blue watch, Samsung S21 FE, welcome sign, and flower bouquet">
+                                <defs>
+                                    <!-- Airport Terminal & Sky Gradients -->
+                                    <linearGradient id="terminalSky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#bae6fd"/>
+                                        <stop offset="55%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#fef3c7"/>
+                                    </linearGradient>
+                                    <linearGradient id="terminalFloor" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e2e8f0"/>
+                                        <stop offset="45%" stop-color="#f1f5f9"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                    <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+                                        <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.12"/>
+                                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28"/>
+                                    </linearGradient>
+                                    <radialGradient id="heartAura" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#fda4af" stop-opacity="0.55"/>
+                                        <stop offset="65%" stop-color="#fecdd3" stop-opacity="0.22"/>
+                                        <stop offset="100%" stop-color="#fff1f2" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="aLineDressGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#c084fc"/>
+                                        <stop offset="100%" stop-color="#9333ea"/>
+                                    </linearGradient>
+                                    <linearGradient id="boyTshirtGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="100%" stop-color="#1e293b"/>
+                                    </linearGradient>
+                                    <linearGradient id="jeansGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3b82f6"/>
+                                        <stop offset="100%" stop-color="#1d4ed8"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- 1. PANORAMIC AIRPORT SKY & RUNWAY BACKGROUND -->
+                                <rect x="0" y="0" width="820" height="245" fill="url(#terminalSky)"/>
+
+                                <!-- Distant Cochin Skyline & Lush Palms Outside Glass -->
+                                <g opacity="0.55">
+                                    <!-- Distant Cochin Control Tower & Buildings -->
+                                    <rect x="615" y="128" width="16" height="82" fill="#94a3b8"/>
+                                    <polygon points="610,128 636,128 631,116 615,116" fill="#64748b"/>
+                                    <rect x="642" y="152" width="38" height="58" fill="#cbd5e1"/>
+                                    <rect x="572" y="164" width="34" height="46" fill="#cbd5e1"/>
+                                </g>
+
+                                <!-- Saudi Arabia Flag Flying on Left Pole Outside Window -->
+                                <g>
+                                    <rect x="256" y="42" width="4" height="168" fill="#64748b"/>
+                                    <g class="anim-saudi-flag">
+                                        <rect x="260" y="46" width="66" height="40" rx="2" fill="#15803d" stroke="#166534" stroke-width="1"/>
+                                        <!-- Stylized Arabic Calligraphy & Sword -->
+                                        <path d="M273 61 Q284 57 293 61 T312 60" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                        <path d="M277 67 Q292 65 308 67" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                                        <line x1="276" y1="74" x2="310" y2="74" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                                        <polygon points="310,72 315,74 310,76" fill="#ffffff"/>
+                                    </g>
+                                </g>
+
+                                <!-- Animated Saudia Airlines Plane Gliding Outside Terminal Window -->
+                                <g class="anim-saudia-plane">
+                                    <!-- Fuselage -->
+                                    <path d="M120 132 L270 132 Q305 132 316 146 Q305 154 270 154 L110 154 L92 114 L114 114 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <!-- Green & Gold Tail Fin -->
+                                    <path d="M92 114 L114 114 L122 132 L100 132 Z" fill="#15803d"/>
+                                    <!-- Windows Row -->
+                                    <g fill="#38bdf8">
+                                        <circle cx="152" cy="141" r="2.2"/>
+                                        <circle cx="162" cy="141" r="2.2"/>
+                                        <circle cx="172" cy="141" r="2.2"/>
+                                        <circle cx="182" cy="141" r="2.2"/>
+                                        <circle cx="192" cy="141" r="2.2"/>
+                                        <circle cx="202" cy="141" r="2.2"/>
+                                        <circle cx="212" cy="141" r="2.2"/>
+                                        <circle cx="222" cy="141" r="2.2"/>
+                                        <circle cx="232" cy="141" r="2.2"/>
+                                        <circle cx="242" cy="141" r="2.2"/>
+                                        <circle cx="252" cy="141" r="2.2"/>
+                                        <circle cx="262" cy="141" r="2.2"/>
+                                    </g>
+                                    <!-- Cockpit Window -->
+                                    <path d="M294 137 L306 143 L294 144 Z" fill="#0f172a"/>
+                                    <!-- SAUDIA AIRLINES Text -->
+                                    <text x="152" y="150" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1e3a8a" letter-spacing="0.8">SAUDIA AIRLINES</text>
+                                    <!-- Wing & Turbine Engine -->
+                                    <polygon points="195,148 238,148 175,168 158,168" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                                    <ellipse cx="218" cy="160" rx="14" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                                    <circle cx="229" cy="160" r="6.5" fill="#334155"/>
+                                </g>
+
+                                <!-- Cochin Tropical Coconut Palms on Right -->
+                                <g class="anim-cochin-palm">
+                                    <!-- Palm Trunk 1 -->
+                                    <path d="M775 215 Q762 145 772 68" stroke="#78350f" stroke-width="9" fill="none" stroke-linecap="round"/>
+                                    <path d="M775 215 Q762 145 772 68" stroke="#92400e" stroke-width="5" stroke-dasharray="6 6" fill="none"/>
+                                    <!-- Fronds -->
+                                    <path d="M772 68 Q732 45 702 72" stroke="#15803d" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                    <path d="M772 68 Q742 28 716 32" stroke="#16a34a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                                    <path d="M772 68 Q795 32 818 52" stroke="#15803d" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                    <path d="M772 68 Q798 62 818 86" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                                    <!-- Coconuts -->
+                                    <circle cx="768" cy="74" r="4.5" fill="#713f12"/>
+                                    <circle cx="776" cy="75" r="4.5" fill="#854d0e"/>
+
+                                    <!-- Palm Trunk 2 -->
+                                    <path d="M804 215 Q798 160 806 105" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                    <path d="M806 105 Q772 86 750 108" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                    <path d="M806 105 Q784 72 766 76" stroke="#22c55e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Airport Terminal Glass Pillars & Ceiling Structure -->
+                                <rect x="0" y="0" width="820" height="215" fill="url(#glassPane)"/>
+                                <rect x="195" y="0" width="12" height="215" fill="#cbd5e1"/>
+                                <rect x="404" y="0" width="12" height="215" fill="#cbd5e1"/>
+                                <rect x="612" y="0" width="12" height="215" fill="#cbd5e1"/>
+                                <line x1="0" y1="108" x2="820" y2="108" stroke="#cbd5e1" stroke-width="4"/>
+
+                                <!-- Left Arrival Gate Structure: ARRIVAL - SAUDI ARABIA -->
+                                <g>
+                                    <rect x="0" y="18" width="175" height="197" fill="#64748b"/>
+                                    <rect x="8" y="64" width="152" height="151" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                                    <!-- Overhead Signboard -->
+                                    <rect x="4" y="24" width="168" height="32" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                                    <text x="88" y="44" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="11.5" fill="#fde047" letter-spacing="0.6">ARRIVAL • SAUDI ARABIA</text>
+                                </g>
+
+                                <!-- Right Baggage Claim / Cochin Arrival Sign -->
+                                <g>
+                                    <line x1="510" y1="0" x2="510" y2="34" stroke="#475569" stroke-width="3"/>
+                                    <line x1="650" y1="0" x2="650" y2="34" stroke="#475569" stroke-width="3"/>
+                                    <rect x="492" y="34" width="176" height="34" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+                                    <text x="580" y="55" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="11.5" fill="#fde047" letter-spacing="0.6">COCHIN INTERNATIONAL ➔</text>
+                                </g>
+
+                                <!-- Airport Tiled Floor -->
+                                <rect x="0" y="215" width="820" height="125" fill="url(#terminalFloor)"/>
+                                <line x1="0" y1="215" x2="820" y2="215" stroke="#94a3b8" stroke-width="2.5"/>
+                                <!-- Perspective Floor Tile Lines -->
+                                <g stroke="#cbd5e1" stroke-width="1.2">
+                                    <line x1="0" y1="248" x2="820" y2="248"/>
+                                    <line x1="0" y1="288" x2="820" y2="288"/>
+                                    <line x1="140" y1="215" x2="60" y2="340"/>
+                                    <line x1="280" y1="215" x2="230" y2="340"/>
+                                    <line x1="410" y1="215" x2="410" y2="340"/>
+                                    <line x1="540" y1="215" x2="590" y2="340"/>
+                                    <line x1="680" y1="215" x2="760" y2="340"/>
+                                </g>
+
+                                <!-- 2. ROMANTIC HEART AURA & FLOATING HEARTS IN CENTER -->
+                                <ellipse class="anim-hug-aura" cx="410" cy="175" rx="145" ry="125" fill="url(#heartAura)"/>
+
+                                <!-- Floating Hearts Bursting Above Them -->
+                                <g>
+                                    <path class="anim-burst-h1" d="M385 95 C378 85 364 85 364 97 C364 107 385 119 385 119 C385 119 406 107 406 97 C406 85 392 85 385 95 Z" fill="#f43f5e"/>
+                                    <path class="anim-burst-h2" d="M435 82 C429 73 417 73 417 83 C417 92 435 103 435 103 C435 103 453 92 453 83 C453 73 441 73 435 82 Z" fill="#fb7185"/>
+                                    <path class="anim-burst-h3" d="M352 122 C347 115 337 115 337 123 C337 130 352 139 352 139 C352 139 367 130 367 123 C367 115 357 115 352 122 Z" fill="#fbbf24"/>
+                                    <path class="anim-burst-h4" d="M465 118 C460 111 450 111 450 119 C450 126 465 135 465 135 C465 135 480 126 480 119 C480 111 470 111 465 118 Z" fill="#e11d48"/>
+                                </g>
+
+                                <!-- ============================================================== -->
+                                <!-- 3. CUTE MUSCULAR BOY ARRIVING FROM SAUDI ARABIA (LEFT CHARACTER) -->
+                                <!-- Details: T-shirt, pants, muscular body, iPhone, headset on head -->
+                                <!-- ============================================================== -->
+                                <g class="anim-boy-walk">
+                                    <!-- Floor Shadow -->
+                                    <ellipse cx="290" cy="322" rx="54" ry="9" fill="#64748b" opacity="0.28"/>
+
+                                    <!-- Left Leg & Sneaker -->
+                                    <g class="anim-leg-l">
+                                        <path d="M262 232 H286 L284 308 H264 Z" fill="url(#jeansGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+                                        <path d="M258 306 H288 C294 306 297 313 297 320 H256 Z" fill="#0f172a"/>
+                                        <rect x="256" y="316" width="41" height="4" rx="2" fill="#f8fafc"/>
+                                    </g>
+
+                                    <!-- Right Leg & Sneaker -->
+                                    <g class="anim-leg-r">
+                                        <path d="M294 232 H318 L316 308 H296 Z" fill="url(#jeansGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+                                        <path d="M294 306 H324 C330 306 333 313 333 320 H292 Z" fill="#0f172a"/>
+                                        <rect x="292" y="316" width="41" height="4" rx="2" fill="#f8fafc"/>
+                                    </g>
+
+                                    <!-- Pants Hip & Belt Section -->
+                                    <path d="M258 214 H322 L318 242 H292 L290 228 L288 242 H262 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+                                    <rect x="260" y="212" width="60" height="7" rx="2" fill="#1e293b"/>
+                                    <rect x="285" y="211" width="10" height="9" rx="1.5" fill="#fbbf24"/>
+
+                                    <!-- Muscular Left Arm (Back Arm with Bicep Curve) -->
+                                    <g>
+                                        <path d="M248 140 Q224 162 232 192 Q238 206 248 210" stroke="#dfa67b" stroke-width="22" fill="none" stroke-linecap="round"/>
+                                        <path d="M248 140 Q224 162 232 192 Q238 206 248 210" stroke="#c08056" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                        <!-- Muscular Bicep Highlight -->
+                                        <path d="M234 156 Q229 167 235 177" stroke="#c08056" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                        <!-- Hand -->
+                                        <circle cx="249" cy="211" r="10" fill="#dfa67b" stroke="#c08056" stroke-width="1.5"/>
+                                    </g>
+
+                                    <!-- Broad Muscular T-Shirt Torso -->
+                                    <path d="M244 134 Q290 124 336 134 L324 214 H256 Z" fill="url(#boyTshirtGrad)" stroke="#0f172a" stroke-width="1.8"/>
+                                    <!-- Fitted T-Shirt Sleeves -->
+                                    <path d="M244 134 L228 156 L248 166 L256 146 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+                                    <path d="M336 134 L352 156 L332 166 L324 146 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+                                    <!-- Muscular Chest & Abs Contour Lines on T-Shirt -->
+                                    <path d="M262 154 Q276 165 289 156" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <path d="M291 156 Q304 165 318 154" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <line x1="290" y1="160" x2="290" y2="198" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+                                    <!-- Saudi Palm Emblem on T-Shirt -->
+                                    <text x="290" y="182" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="9" fill="#fde047" letter-spacing="1">KSA ✈️ COK</text>
+
+                                    <!-- Muscular Right Arm Holding iPhone -->
+                                    <g class="anim-boy-phone-arm">
+                                        <path d="M336 144 Q358 166 346 192" stroke="#dfa67b" stroke-width="21" fill="none" stroke-linecap="round"/>
+                                        <path d="M336 144 Q358 166 346 192" stroke="#c08056" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                        <!-- Hand -->
+                                        <circle cx="345" cy="194" r="10.5" fill="#dfa67b" stroke="#c08056" stroke-width="1.5"/>
+                                        <!-- Detailed iPhone in Hand -->
+                                        <g transform="translate(342, 166) rotate(-10)">
+                                            <rect x="0" y="0" width="20" height="34" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <!-- Triple Camera Bump -->
+                                            <rect x="2.5" y="2.5" width="8" height="8" rx="2" fill="#334155"/>
+                                            <circle cx="5" cy="5" r="1.3" fill="#94a3b8"/>
+                                            <circle cx="8.2" cy="5" r="1.3" fill="#94a3b8"/>
+                                            <circle cx="6.6" cy="8" r="1.3" fill="#94a3b8"/>
+                                            <!-- Apple-inspired Icon -->
+                                            <circle cx="10" cy="19" r="2.5" fill="#94a3b8"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- Neck -->
+                                    <rect x="279" y="114" width="22" height="22" rx="6" fill="#dfa67b"/>
+
+                                    <!-- Cute Boy Head & Face -->
+                                    <circle cx="290" cy="92" r="29" fill="#dfa67b" stroke="#c08056" stroke-width="1.6"/>
+                                    <!-- Curly / Wavy Dark Hair -->
+                                    <path d="M261 88 C258 60 322 60 319 88 C314 75 304 71 290 73 C276 71 266 75 261 88 Z" fill="#1c1917"/>
+                                    <circle cx="270" cy="68" r="8" fill="#1c1917"/>
+                                    <circle cx="283" cy="63" r="9" fill="#1c1917"/>
+                                    <circle cx="298" cy="63" r="9" fill="#1c1917"/>
+                                    <circle cx="310" cy="69" r="8" fill="#1c1917"/>
+
+                                    <!-- Happy Expressive Eyes, Eyebrows & Smile -->
+                                    <path d="M276 84 Q282 80 287 84" stroke="#1c1917" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                    <path d="M296 84 Q302 80 308 84" stroke="#1c1917" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                    <circle cx="282" cy="91" r="3.4" fill="#1c1917"/>
+                                    <circle cx="283" cy="89.8" r="1.2" fill="#ffffff"/>
+                                    <circle cx="302" cy="91" r="3.4" fill="#1c1917"/>
+                                    <circle cx="303" cy="89.8" r="1.2" fill="#ffffff"/>
+                                    <!-- Rosy Cheeks & Big Warm Smile -->
+                                    <ellipse cx="275" cy="98" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.45"/>
+                                    <ellipse cx="308" cy="98" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.45"/>
+                                    <path d="M284 102 Q293 112 302 102 Z" fill="#ffffff" stroke="#881337" stroke-width="1.6"/>
+
+                                    <!-- Over-Ear Headset on Head -->
+                                    <path d="M259 92 C259 54 321 54 321 92" stroke="#0f172a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                                    <path d="M266 59 Q290 50 314 59" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <!-- Left & Right Ear Cups -->
+                                    <rect x="252" y="82" width="11" height="22" rx="5" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+                                    <rect x="317" y="82" width="11" height="22" rx="5" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+                                </g>
+
+                                <!-- ============================================================== -->
+                                <!-- 4. CUTE CHUBBY GIRL IN COCHIN RECEIVING HIM (RIGHT CHARACTER)  -->
+                                <!-- Details: A-line dress, little chubby, straight hair till chest, -->
+                                <!-- Samsung S21 FE in hand, blue watch, flower bouquet in hand     -->
+                                <!-- ============================================================== -->
+                                <g class="anim-girl-walk">
+                                    <!-- Floor Shadow -->
+                                    <ellipse cx="535" cy="322" rx="58" ry="9" fill="#64748b" opacity="0.28"/>
+
+                                    <!-- Legs & Cute Flats -->
+                                    <rect x="515" y="258" width="14" height="52" rx="7" fill="#f3c6a5" stroke="#d49b76" stroke-width="1.4"/>
+                                    <rect x="543" y="258" width="14" height="52" rx="7" fill="#f3c6a5" stroke="#d49b76" stroke-width="1.4"/>
+                                    <ellipse cx="520" cy="313" rx="12" ry="6" fill="#be185d"/>
+                                    <ellipse cx="548" cy="313" rx="12" ry="6" fill="#be185d"/>
+
+                                    <!-- Straight Dark Hair Falling Till Chest (Behind Shoulders) -->
+                                    <path d="M500 94 H570 L578 184 Q535 192 492 184 Z" fill="#291711"/>
+                                    <!-- Subtle Silky Hair Shine Lines -->
+                                    <path d="M506 115 L502 175" stroke="#4a2c21" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M564 115 L568 175" stroke="#4a2c21" stroke-width="2.5" stroke-linecap="round"/>
+
+                                    <!-- Little Chubby Body & Flared A-Line Dress -->
+                                    <path d="M504 134 H566 L592 262 H478 Z" fill="url(#aLineDressGrad)" stroke="#6b21a8" stroke-width="1.8"/>
+                                    <!-- Cute White Collar & Waistline Ribbon -->
+                                    <path d="M521 134 Q535 148 549 134" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5"/>
+                                    <path d="M498 168 Q535 174 572 168" stroke="#f3e8ff" stroke-width="4" fill="none"/>
+                                    <!-- A-Line Pleat Folds -->
+                                    <line x1="516" y1="174" x2="504" y2="258" stroke="#7e22ce" stroke-width="1.5" opacity="0.5"/>
+                                    <line x1="535" y1="174" x2="535" y2="258" stroke="#7e22ce" stroke-width="1.5" opacity="0.5"/>
+                                    <line x1="554" y1="174" x2="566" y2="258" stroke="#7e22ce" stroke-width="1.5" opacity="0.5"/>
+
+                                    <!-- Left Arm (Extended Toward Boy) + Blue Watch + Bouquet in Hand -->
+                                    <g class="anim-bouquet-offer">
+                                        <path d="M504 144 Q478 164 468 184" stroke="#f3c6a5" stroke-width="17" fill="none" stroke-linecap="round"/>
+                                        <path d="M504 144 Q478 164 468 184" stroke="#d49b76" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                        <!-- Blue Watch on Left Wrist -->
+                                        <g transform="translate(472, 170) rotate(-32)">
+                                            <rect x="0" y="0" width="9" height="15" rx="2.5" fill="#1d4ed8"/>
+                                            <rect x="-1" y="3" width="11" height="9" rx="2.5" fill="#38bdf8" stroke="#1e3a8a" stroke-width="1.4"/>
+                                        </g>
+                                        <!-- Hand Holding Bouquet -->
+                                        <circle cx="466" cy="186" r="9.5" fill="#f3c6a5" stroke="#d49b76" stroke-width="1.4"/>
+
+                                        <!-- Lush Colorful Flower Bouquet -->
+                                        <g transform="translate(425, 132)">
+                                            <!-- Bouquet Wrapping Cone -->
+                                            <polygon points="16,38 56,38 42,78 32,78" fill="#fef08a" stroke="#eab308" stroke-width="1.6"/>
+                                            <path d="M26 54 Q37 60 48 54" stroke="#f43f5e" stroke-width="3" fill="none"/>
+                                            <!-- Green Leaves -->
+                                            <ellipse cx="18" cy="32" rx="9" ry="5" transform="rotate(-30 18 32)" fill="#22c55e"/>
+                                            <ellipse cx="56" cy="32" rx="9" ry="5" transform="rotate(30 56 32)" fill="#22c55e"/>
+                                            <!-- Roses & Blossoms -->
+                                            <circle cx="24" cy="26" r="9" fill="#f43f5e"/>
+                                            <circle cx="24" cy="26" r="3" fill="#ffe4e6"/>
+                                            <circle cx="38" cy="20" r="10" fill="#fb7185"/>
+                                            <circle cx="38" cy="20" r="3.2" fill="#fef08a"/>
+                                            <circle cx="50" cy="28" r="9" fill="#e11d48"/>
+                                            <circle cx="50" cy="28" r="3" fill="#fecdd3"/>
+                                            <circle cx="31" cy="34" r="8" fill="#c084fc"/>
+                                            <circle cx="44" cy="35" r="8" fill="#fbbf24"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- Right Arm Holding Samsung Galaxy S21 FE -->
+                                    <g>
+                                        <path d="M566 144 Q588 164 580 190" stroke="#f3c6a5" stroke-width="17" fill="none" stroke-linecap="round"/>
+                                        <path d="M566 144 Q588 164 580 190" stroke="#d49b76" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                        <!-- Hand -->
+                                        <circle cx="579" cy="192" r="9.5" fill="#f3c6a5" stroke="#d49b76" stroke-width="1.4"/>
+                                        <!-- Detailed Samsung Galaxy S21 FE in Hand -->
+                                        <g transform="translate(576, 162) rotate(12)">
+                                            <rect x="0" y="0" width="20" height="35" rx="3.5" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.5"/>
+                                            <!-- Contour-Cut Triple Vertical Camera Module -->
+                                            <rect x="2.5" y="2.5" width="6.5" height="16" rx="2.5" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1"/>
+                                            <circle cx="5.7" cy="5.5" r="1.6" fill="#1e1b4b"/>
+                                            <circle cx="5.7" cy="10.5" r="1.6" fill="#1e1b4b"/>
+                                            <circle cx="5.7" cy="15.5" r="1.6" fill="#1e1b4b"/>
+                                            <!-- SAMSUNG Label -->
+                                            <text x="10" y="29" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="3.6" fill="#4c1d95" letter-spacing="0.4">SAMSUNG</text>
+                                        </g>
+                                    </g>
+
+                                    <!-- Cute Little Chubby Face & Straight Chest-Length Hair Framing -->
+                                    <circle cx="535" cy="98" r="32" fill="#f3c6a5" stroke="#d49b76" stroke-width="1.6"/>
+                                    <!-- Top Hair & Side Framing Strands Down to Chest -->
+                                    <path d="M502 96 C502 62 568 62 568 96 C558 78 512 78 502 96 Z" fill="#291711"/>
+                                    <path d="M502 92 L494 182 H507 L509 112 Z" fill="#291711"/>
+                                    <path d="M568 92 L576 182 H563 L561 112 Z" fill="#291711"/>
+
+                                    <!-- Big Sparkling Eyes, Lashes, Chubby Cheeks & Sweet Smile -->
+                                    <circle cx="523" cy="98" r="3.8" fill="#1c1917"/>
+                                    <circle cx="524.2" cy="96.5" r="1.3" fill="#ffffff"/>
+                                    <circle cx="547" cy="98" r="3.8" fill="#1c1917"/>
+                                    <circle cx="548.2" cy="96.5" r="1.3" fill="#ffffff"/>
+                                    <!-- Chubby Rosy Cheeks -->
+                                    <ellipse cx="515" cy="106" rx="6" ry="3.5" fill="#fb7185" opacity="0.55"/>
+                                    <ellipse cx="555" cy="106" rx="6" ry="3.5" fill="#fb7185" opacity="0.55"/>
+                                    <!-- Joyful Smile -->
+                                    <path d="M527 110 Q535 120 543 110 Z" fill="#ffffff" stroke="#9f1239" stroke-width="1.6"/>
+
+                                    <!-- Cute Welcome Placard Floating Beside Her -->
+                                    <g class="anim-welcome-sign" transform="translate(615, 198)">
+                                        <rect x="0" y="0" width="136" height="58" rx="8" fill="#fffdf9" stroke="#f43f5e" stroke-width="2.5"/>
+                                        <text x="68" y="21" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="11.5" fill="#be123c">WELCOME HOME</text>
+                                        <text x="68" y="37" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="13" fill="#881337">ASHIK! ❤️</text>
+                                        <text x="68" y="51" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="10.5" fill="#15803d">🌴 COCHIN 🌴</text>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Caption Strip Below Large Animation -->
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">🇸🇦✈️🌴</span>
+                                <span class="font-dancing text-xl sm:text-2xl font-bold text-rose-800">
+                                    Coming Home to Cochin ❤️
+                                </span>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-rosegold-dark bg-blush-50 px-3 py-1 rounded-full border border-rosegold-light/70">
+                                Waiting with flowers & all my love
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================================== -->
+                <!-- WARM CREAM STATIONERY LOVE LETTER                              -->
+                <!-- ============================================================== -->
+                <div class="flex flex-col justify-between bg-cream-50/90 rounded-2xl p-5 sm:p-8 md:p-10 border border-rosegold-light/60 shadow-inner relative">
+                    
+                    <!-- Subtle Top Right Wax Stamp Emblem -->
+                    <div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-blush-100 border border-rosegold-light text-rose-600 font-vibes text-2xl absolute top-6 right-7 shadow-sm select-none">
+                        A♥
+                    </div>
+
+                    <!-- Letter Salutation -->
+                    <div class="mb-5 border-b border-rosegold-light/50 pb-3">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-dark font-semibold block mb-1">
+                            From the bottom of my heart
+                        </span>
+                        <h2 class="font-vibes text-4xl sm:text-5xl text-rose-800 leading-tight">
+                            To My Dearest Ashik,
+                        </h2>
+                    </div>
+
+                    <!-- Exact Romantic Letter Body -->
+                    <div class="font-lora text-[15px] sm:text-[17px] leading-[1.9] text-[#473135] space-y-4">
+                        <p>
+                            No matter the distance or how busy life gets, I want you to always remember one thing: <span class="font-semibold text-rose-800 bg-blush-100/70 px-1.5 py-0.5 rounded">you are my first priority, my safe place, and my entire world.</span>
+                        </p>
+
+                        <p>
+                            I am endlessly proud of you—of your hard work, your dedication, and the person you are. Thank you for standing by me and giving me so much strength and support at this stage of my life. The positive change you have brought into my life is immense, and I am grateful for you every single day.
+                        </p>
+
+                        <p>
+                            Come back to me soon. I am counting down the days until the end of January 2027, waiting for the moment I finally get to hold you close again.
+                        </p>
+
+                        <p class="font-medium text-rose-900 pt-1">
+                            I will always love you, endlessly and unconditionally, my <span class="font-dancing text-2xl text-rose-700 font-bold">Thangamana paiyyan. ❤️</span>
+                        </p>
+                    </div>
+
+                    <!-- Romantic Signature -->
+                    <div class="mt-7 pt-4 border-t border-rosegold-light/40 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div class="text-xs text-rosegold-dark italic font-lora">
+                            Today, tomorrow, and for all my tomorrows...
+                        </div>
+                        <div class="text-right">
+                            <p class="font-vibes text-3xl sm:text-4xl text-rose-700">
+                                Forever Yours ❤️
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ========================================== -->
+                <!-- BOTTOM KEEPSAKE EXTRAS: TAP TO REVEAL NOTES -->
+                <!-- ========================================== -->
+                <div class="mt-9 pt-7 border-t border-dashed border-rosegold-light">
+                    <div class="text-center mb-5">
+                        <h3 class="font-dancing text-2xl sm:text-3xl font-bold text-rose-800">
+                            Little Notes Just For You 💌
+                        </h3>
+                        <p class="text-xs sm:text-sm text-rosegold-dark mt-0.5">
+                            Tap each keepsake card below to reveal what's in my heart
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        
+                        <!-- Note 1: My Safe Place -->
+                        <div class="flip-card" onclick="toggleFlipCard(this)" role="button" tabindex="0" aria-label="Tap to reveal My Safe Place note">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-gradient-to-br from-blush-100 to-blush-50 border border-rosegold-light shadow-sm hover:shadow-md transition">
+                                    <span class="text-2xl mb-1.5">🏡❤️</span>
+                                    <h4 class="font-dancing text-xl font-bold text-rose-800">My Safe Place</h4>
+                                    <span class="mt-1.5 text-[11px] uppercase tracking-wider font-semibold text-rosegold-dark bg-white/80 px-2.5 py-0.5 rounded-full">
+                                        Tap to Reveal ✨
+                                    </span>
+                                </div>
+                                <div class="flip-card-back bg-gradient-to-br from-rose-600 to-blush-500 text-white shadow-md border border-rose-400">
+                                    <p class="font-lora italic text-xs sm:text-[13px] leading-relaxed">
+                                        "Whenever life feels overwhelming, just thinking of you brings instant peace to my heart. You are my home, Ashik."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note 2: So Proud of You -->
+                        <div class="flip-card" onclick="toggleFlipCard(this)" role="button" tabindex="0" aria-label="Tap to reveal So Proud of You note">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-gradient-to-br from-cream-100 to-blush-50 border border-rosegold-light shadow-sm hover:shadow-md transition">
+                                    <span class="text-2xl mb-1.5">🌟🏆</span>
+                                    <h4 class="font-dancing text-xl font-bold text-rose-800">So Proud of You</h4>
+                                    <span class="mt-1.5 text-[11px] uppercase tracking-wider font-semibold text-rosegold-dark bg-white/80 px-2.5 py-0.5 rounded-full">
+                                        Tap to Reveal ✨
+                                    </span>
+                                </div>
+                                <div class="flip-card-back bg-gradient-to-br from-rosegold-dark to-rosegold text-white shadow-md border border-rosegold-light">
+                                    <p class="font-lora italic text-xs sm:text-[13px] leading-relaxed">
+                                        "Seeing how hard you work and how gracefully you carry every responsibility makes me admire you more every single day."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note 3: My Forever Priority -->
+                        <div class="flip-card" onclick="toggleFlipCard(this)" role="button" tabindex="0" aria-label="Tap to reveal My Forever Priority note">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front bg-gradient-to-br from-blush-100 to-cream-100 border border-rosegold-light shadow-sm hover:shadow-md transition">
+                                    <span class="text-2xl mb-1.5">👑💍</span>
+                                    <h4 class="font-dancing text-xl font-bold text-rose-800">My Forever Priority</h4>
+                                    <span class="mt-1.5 text-[11px] uppercase tracking-wider font-semibold text-rosegold-dark bg-white/80 px-2.5 py-0.5 rounded-full">
+                                        Tap to Reveal ✨
+                                    </span>
+                                </div>
+                                <div class="flip-card-back bg-gradient-to-br from-rose-700 to-rose-500 text-white shadow-md border border-rose-400">
+                                    <p class="font-lora italic text-xs sm:text-[13px] leading-relaxed">
+                                        "No matter where you are or how busy things get, my heart always chooses you first—my Thangamana paiyyan."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: ENVELOPE & FLOATING HEARTS     -->
+    <!-- ========================================== -->
+    <script>
+        // Elements
+        const envelopeStage = document.getElementById('envelope-stage');
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const envelopeBox = document.getElementById('envelope-box');
+        const openTriggerBtn = document.getElementById('open-trigger-btn');
+        const openedCardStage = document.getElementById('opened-card-stage');
+        const closeCardBtn = document.getElementById('close-card-btn');
+        const sendLoveBtn = document.getElementById('send-love-btn');
+        const particleContainer = document.getElementById('particle-container');
+
+        let isOpening = false;
+
+        // Open Envelope & Reveal Keepsake Card
+        function openLoveEnvelope() {
+            if (isOpening) return;
+            isOpening = true;
+
+            // Trigger 3D flap & inner card animation
+            envelopeWrapper.classList.add('envelope-open');
+
+            // Spawn celebratory floating hearts
+            spawnBurstHearts(18);
+
+            // Transition smoothly to unfolded keepsake card
+            setTimeout(() => {
+                envelopeStage.classList.add('hidden');
+                openedCardStage.classList.remove('hidden');
+                openedCardStage.classList.remove('card-reveal-enter');
+                void openedCardStage.offsetWidth; // reflow
+                openedCardStage.classList.add('card-reveal-enter');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                isOpening = false;
+            }, 780);
+        }
+
+        // Seal Envelope Again
+        function closeLoveEnvelope() {
+            openedCardStage.classList.add('hidden');
+            openedCardStage.classList.remove('card-reveal-enter');
+            envelopeStage.classList.remove('hidden');
+
+            setTimeout(() => {
+                envelopeWrapper.classList.remove('envelope-open');
+            }, 60);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners for Opening & Closing
+        envelopeBox.addEventListener('click', openLoveEnvelope);
+        envelopeBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLoveEnvelope();
+            }
+        });
+        openTriggerBtn.addEventListener('click', openLoveEnvelope);
+        closeCardBtn.addEventListener('click', closeLoveEnvelope);
+
+        // "Send Love ✨" Interactive Heart Shower
+        sendLoveBtn.addEventListener('click', () => {
+            spawnBurstHearts(24);
+            const originalText = sendLoveBtn.innerHTML;
+            sendLoveBtn.innerHTML = '<span>Love Sent to Ashik ❤️</span>';
+            sendLoveBtn.classList.add('scale-105');
+            setTimeout(() => {
+                sendLoveBtn.innerHTML = originalText;
+                sendLoveBtn.classList.remove('scale-105');
+            }, 1800);
+        });
+
+        // Flip Card Toggle Function
+        function toggleFlipCard(cardEl) {
+            cardEl.classList.toggle('flipped');
+            spawnBurstHearts(5);
+        }
+
+        // Allow keyboard flipping on flip cards
+        document.querySelectorAll('.flip-card').forEach(card => {
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFlipCard(card);
+                }
+            });
+        });
+
+        // Ambient Floating Hearts & Sparkles Generator
+        const symbols = ['❤️', '💖', '💕', '✨', '🌸', '💗'];
+
+        function createFloatingParticle(customX = null, customBottom = null, durationSec = null) {
+            const el = document.createElement('div');
+            el.className = 'floating-particle select-none';
+            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            el.textContent = symbol;
+
+            const size = Math.random() * 14 + 14; // 14px to 28px
+            const leftPercent = customX !== null ? customX : Math.random() * 96;
+            const duration = durationSec !== null ? durationSec : (Math.random() * 6 + 7); // 7s to 13s
+
+            el.style.left = `${leftPercent}%`;
+            el.style.fontSize = `${size}px`;
+            el.style.animationDuration = `${duration}s`;
+
+            if (customBottom !== null) {
+                el.style.bottom = `${customBottom}px`;
+            }
+
+            particleContainer.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000 + 200);
+        }
+
+        function spawnBurstHearts(count = 15) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const x = 15 + Math.random() * 70;
+                    createFloatingParticle(x, 20 + Math.random() * 80, 3.2 + Math.random() * 2.2);
+                }, i * 65);
+            }
+        }
+
+        // Gentle continuous background floating hearts/sparkles
+        setInterval(() => {
+            if (document.hidden) return;
+            createFloatingParticle();
+        }, 1100);
+
+        // Initial subtle particles on load
+        for (let i = 0; i < 7; i++) {
+            setTimeout(() => createFloatingParticle(), i * 350);
+        }
+    </script>
+</body>
+</html>
